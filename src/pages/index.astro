@@ -1,11 +1,26 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// src/pages/index.astro
+import BarcodeScanner from '../components/BarcodeScanner';
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Escáner Astro + React</title>
+  </head>
+  <body>
+    <main style="font-family: sans-serif; padding: 20px; text-align: center;">
+      <h1 style="color: #ff5d01;">Mi App de Escaneo</h1>
+      <p>Permite el acceso a la cámara cuando se solicite.</p>
+      
+      <!-- 
+        client:load es clave aquí:
+        Le dice a Astro que envíe este componente React al navegador
+        y lo ejecute inmediatamente al cargar la página.
+      -->
+      <BarcodeScanner client:load />
+      
+    </main>
+  </body>
+</html>
