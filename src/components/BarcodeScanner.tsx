@@ -6,20 +6,26 @@ export default function BarcodeScanner() {
   const [scanResult, setScanResult] = useState<string | null>(null);
 
   useEffect(() => {
-    // Configuración del escáner
     const scanner = new Html5QrcodeScanner(
       "reader", 
       { fps: 10, qrbox: { width: 250, height: 250 } },
-      /* verbose= */ false
+      false
     );
 
-    // Función al leer exitosamente
-    scanner.render((decodedText) => {
+    // Función de éxito
+    const onScanSuccess = (decodedText: string) => {
       setScanResult(decodedText);
-      scanner.clear(); // Detener escaneo tras leer
-    });
+      scanner.clear();
+    };
 
-    // Limpieza al desmontar el componente
+    // Función de error (requerida por TypeScript)
+    const onScanError = (error: any) => {
+      // Ignoramos los errores mientras busca para no saturar la consola
+    };
+
+    // Ahora pasamos los 2 argumentos correctamente
+    scanner.render(onScanSuccess, onScanError);
+
     return () => {
       scanner.clear().catch(() => {}); 
     };
