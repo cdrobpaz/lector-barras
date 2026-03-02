@@ -1,4 +1,3 @@
-// src/components/BarcodeScanner.tsx
 import { useEffect, useState } from 'react';
 import { Html5QrcodeScanner } from 'html5-qrcode';
 
@@ -20,10 +19,9 @@ export default function BarcodeScanner() {
 
     // Función de error (requerida por TypeScript)
     const onScanError = (error: any) => {
-      // Ignoramos los errores mientras busca para no saturar la consola
+      // Ignoramos los errores
     };
 
-    // Ahora pasamos los 2 argumentos correctamente
     scanner.render(onScanSuccess, onScanError);
 
     return () => {
@@ -39,7 +37,7 @@ export default function BarcodeScanner() {
         <div style={{ marginTop: '20px', padding: '10px', background: '#e0f7fa', borderRadius: '8px' }}>
           <h3>Producto</h3>
           <p style={{ fontSize: '1.2rem', fontWeight: 'bold' }}>{scanResult}</p>
-          <div className="mt-5 p-4 bg-gray-50 rounded-lg border border-gray-100">
+          <div className="flex flex-col gap-8 mt-5 p-4 bg-gray-50 rounded-lg border border-gray-100">
             <div className="flex justify-center items-center gap-3 mb-4">
               <span className="text-gray-600 text-base">Stock Actual:</span>
               <span className="text-2xl font-bold text-blue-600">120</span>
